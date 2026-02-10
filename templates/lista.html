@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <form class="mt-3" method="POST">
+
+        <div class="mb-3">
+            <label for="titulo-tarefa" class="form-label">Título do desejo</label>
+            <input type="text" class="form-control" name="titulo-desejo" id="titulo-desejo" aria-describedby="ajudaNomeDesejo" value="{{ desejo_selecionado.titulo_desejo if desejo_selecionado else '' }}" required>
+            <div id="ajudaNomeDesejo" class="form-text">Qual seria o seu desejo?</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="data-conclusao" class="form-label">Data do desejo</label>
+            <input type="date" class="form-control" id="data-conclusao" name="data-conclusao" id="data-conclusao"
+            value="{{ desejo_selecionado.data_conclusao if desejo_selecionado else '' }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Adicionar</button>
+
+        {% if desejo_selecionada %}
+            <a href="{{url_for('Lista') }}" class="btn btn-secondary">Cancelar</a>
+        {% endif %}
+
+
+
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+
+    </form>
+
+        <!-- Notas na lateral esquerda -->
+        <div class="Notas esquerda" style="top: 7%;">🤪</div>
+        <div class="Notas esquerda" style="top: 30%;">👌</div>
+        <div class="Notas esquerda" style="top: 65%;">🤪</div>
+        <div class="Notas esquerda" style="top: 90%;">👌</div>
+
+        <!-- Notas na lateral direita -->
+        <div class="Notas direita" style="top: 7%;">🤪</div>
+        <div class="Notas direita" style="top: 30%;">👌</div>
+        <div class="Notas direita" style="top: 65%;">🤪</div>
+        <div class="Notas direita" style="top: 90%;">👌</div>
+
+    <h2>Lista de Desejos</h2>
+
+        {% if desejo %}
+
+            <ul>
+                {% for desejo in desejo %}
+                    <li>{{ desejo.titulo_desejo }} - {{ desejo.data_desejo}} <a href="{{ url_for
+                      ('delete', idDesejo=desejo.id_desejo)}}" class="btn btn-outline-danger"> ✅Concluido</a>
+                      <a href="{{url_for('update', idDesejo=desejo.id_desejo) }}" class="btn btn-outline-primary"> ✏️Editar</a>
+                    
+                    </li>
+                {% endfor %}
+            </ul>
+
+        {% else %}
+
+            <p>Nenhum desejo cadastrado</p>
+
+        {% endif %}
+
+{% endblock %}
+
+
